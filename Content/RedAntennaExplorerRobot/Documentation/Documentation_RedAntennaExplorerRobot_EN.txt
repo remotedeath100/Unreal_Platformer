@@ -1,0 +1,57 @@
+RED ANTENNA EXPLORER ROBOT - 1 rigged stylized character (UE5 Mannequin / Epic skeleton layout)
+Unreal Engine 5.8 project + FBX + GLB + Blender. Documentation (EN)
+
+CONTENTS (Unreal Engine project, Content/RedAntennaExplorerRobot)
+  Content/RedAntennaExplorerRobot/Meshes/SK_<Name>                                   skeletal mesh, 2 LODs, skeleton SKEL_<Name>
+  Content/RedAntennaExplorerRobot/Meshes/SKEL_<Name>                                 skeleton (UE5 Mannequin bone names, hierarchy and root placement)
+  Content/RedAntennaExplorerRobot/Meshes/PHYS_<Name>                                 physics asset (full-body physics: bodies fitted to the mesh, self collision, limited joints with damping)
+  Content/RedAntennaExplorerRobot/Meshes/DA_LODSettings_<Name>                       LOD settings
+  Content/RedAntennaExplorerRobot/Materials/MI_<Name>                                material instance of the master material M_RedAntennaExplorerRobot_Character
+  Content/RedAntennaExplorerRobot/Textures/T_<Name>_D, _N, _ORM                      4096x4096 base color; normal map and ORM are neutral (detail is painted in the base color)
+  Content/RedAntennaExplorerRobot/Animations/AS_<Name>_Idle/Walk/Run/Jump            Epic Third Person demo animations (Manny set) retargeted to this character
+  Content/RedAntennaExplorerRobot/Maps/L_Overview_RedAntennaExplorerRobot            overview map with the character playing the four demo animations
+  (<Name> = RedAntennaExplorerRobot)
+
+CHARACTERS
+  Name                     Tris     Verts(UE)  Height  Bones  Description
+  Red Antenna Explorer Robot 16,053   19,075     1.79 m  87     red mechanical body with exposed dark joints, a black round face, amber display eyes and twin antennae
+  LODs: LOD0 + LOD1. Real-world scale, feet at Z = 0, facing +Y like the UE5 Mannequin.
+
+SKELETON / STANDARD UE ANIMATIONS
+- Rigged to the Epic (UE5 Mannequin) skeleton layout: the same bone names, hierarchy and root placement (root, pelvis, spine_01-05, neck, head, clavicles, arms, hands, fingers, thighs, calves, feet, balls, twist bones) plus the unweighted IK bones (ik_foot_root/l/r, ik_hand_root/gun/l/r).
+- Epic Third Person template demo animations (Idle, Walk, Run, Jump of the UE5 Manny set) are included, already retargeted to this character: AS_<Name>_Idle / Walk / Run / Jump (also placed on the overview map). Other Manny / Quinn animations can be retargeted the same way: create an IK Rig for SK_<Name> (right click > Animation > IK Rig, Auto Create Retarget Chains - the bone names match Epic's), then an IK Retargeter with source IK Rig = Epic's IK_Mannequin and target = that IK Rig.
+  Retargeter tips: auto-map the chains (Fuzzy); in the Root Motion op set the Source Root Bone to 'root' (or disable that op for in-place use).
+  Verified on this product in Unreal Engine 5.8 with the Manny Idle / Walk / Run / Jump animations: see the included preview for deformation and foot placement.
+- The preview images and the gallery video show the character playing those retargeted Epic demo animations (Idle, Walk, Run, Jump); the FBX and Blender formats also contain 4 own animations (Idle, Walk, Run, Jump); the GLB is a rigged mesh without animations.
+- The Manny / Quinn meshes and Epic's source animation assets themselves are not part of the product (only the retargeted copies for this character); the bones are not moved or renamed relative to the Epic skeleton layout. Extra bones: root, ik_foot_root/l/r, ik_hand_root/gun/l/r (IK bones).
+- Max 4 influences per vertex.
+- Hands are rigid (fingers are not individually animated): hand and finger vertices are weighted to hand_l / hand_r; the finger bones exist for Epic skeleton compatibility.
+
+OWN ANIMATIONS - FBX (Animations/A_<Name>_*.fbx) and Blender only, 30 fps, in place; the Unreal Engine project plays the Epic demo animations instead
+  Idle  stance loop with breathing, weight shift and head scan (90 frames)
+  Walk  walk cycle with foot roll and counter-rotating pelvis / shoulders (32 frames)
+  Run   run cycle with arm pump and body lean (20 frames)
+  Jump  jump with anticipation, take-off, tuck, landing absorb (48 frames) - one-shot
+  Made for this product on each character's own skeleton (no Epic Games animation data).
+
+PHYSICS
+  PHYS_<Name>: bodies fitted to the mesh on the character's own bones, self collision between body parts, hard angle limits on every joint, one-way knees and hips, locked joint positions and joint damping (settles naturally: knees bend, kneels, tips over, lies intact), preview mesh = SK_<Name> (ready for physics simulation).
+
+QUICK START (Unreal Engine 5.8)
+  1. Open RedAntennaExplorerRobot.uproject, or migrate Content/RedAntennaExplorerRobot into your project (Asset Actions > Migrate).
+  2. Open Content/RedAntennaExplorerRobot/Maps/L_Overview_RedAntennaExplorerRobot and press Play.
+  3. Character Blueprint: Mesh > Skeletal Mesh Asset = SK_<Name>; for the standard UE animations create an IK Rig + IK Retargeter (see above).
+  4. Colour variations: duplicate MI_<Name> and change Tint / RoughnessScale / MetallicScale.
+
+OTHER FORMATS
+  FBX: SK_<Name>.fbx (mesh + skeleton, cm, Z up) + Animations/A_<Name>_*.fbx, textures in Textures/.
+  GLB: <Name>.glb rigged mesh with embedded textures, no animations (the animations are in the Unreal Engine package). Blender: <Name>.blend (Blender 5.2), textures in Textures/.
+
+KNOWN LIMITATIONS
+  - Clothing, armour, hair and accessories are skinned to the body, no cloth or physics bones.
+  - Normal and ORM maps are neutral placeholders (the source textures carry the detail in the base color).
+  - Extra bones (documented): root, unweighted IK bones ik_foot_root/l/r, ik_hand_root/gun/l/r.
+
+CREDITS / AI DISCLOSURE
+  The character models and textures were created with the help of generative AI tools, rigged with Auto-Rig Pro, weights cleaned up
+  and animations made in Blender, set up in Unreal Engine 5.8 by the publisher. The only Epic content is the retargeted Third Person demo animations in the Unreal Engine project; no Epic meshes are included.
